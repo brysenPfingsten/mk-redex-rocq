@@ -131,6 +131,28 @@ Start with `Language/Terms.v`, `Goals.v`, and `Trees.v`, then `Operational/Reduc
 The [architecture guide](docs/architecture.md) explains the module boundaries and dependencies.
 The [proof guide](docs/proofs.md) explains the major proofs in natural language, including their invariants, induction measures, and difficult cases.
 
+### Reduction rules and constructors
+
+The paper names the reduction rules, and [Operational/Reduction.v](src/Operational/Reduction.v) formalizes each one as a constructor of the head reduction relation `Head` (prefix `H_`) or of the step relation `step` (prefix `S_`).
+A further constructor of `step`, `S_ctx`, closes `Head` under search contexts.
+
+| Rule | Constructor | Rule | Constructor |
+| --- | --- | --- | --- |
+| DistrDisj | `H_disj` | PruneRight | `H_prune_right` |
+| DistrConj | `H_conj` | SubstFresh | `H_fresh` |
+| LeftAnsConj | `H_left_ans_conj` | Delay | `H_relcall` |
+| RightAnsConj | `H_right_ans_conj` | Proceed | `H_proceed` |
+| AssocRightLeft | `H_assoc_rl` | UnifySucc | `H_unify_ok` |
+| AssocRightRight | `H_assoc_rr` | UnifyFail | `H_unify_fail` |
+| AssocLeftLeft | `H_assoc_ll` | DelayConj | `H_delay_conj` |
+| AssocLeftRight | `H_assoc_lr` | DelayLeft | `H_delay_left` |
+| SuccConj | `H_succ_conj` | DelayRight | `H_delay_right` |
+| PruneConj | `H_prune_conj` | InvokeDelay | `S_delay` |
+| PruneLeft | `H_prune_left` | PromoteLeft | `S_promoteL` |
+| | | PromoteRight | `S_promoteR` |
+
+The paper's tree forms `go (r(t…) σ)`, `S₁ ← S₂`, and `S₁ → S₂` are the constructors `tproceed`, `tdisjL`, and `tdisjR`.
+
 ## Scope and trust
 
 The source-level soundness and completeness theorems have no axiom dependencies.
